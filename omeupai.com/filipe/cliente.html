@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Área de clientes | omeupai.com/filipe</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="cliente">
+  <header class="topo">
+    <div class="topo-inner">
+      <a class="marca" href="/omeupai.com/filipe/">omeupai.com<span>/filipe</span></a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="/omeupai.com/filipe/">Início</a>
+        <a href="/omeupai.com/filipe/cliente">Área de clientes</a>
+        <a href="/omeupai.com/filipe/admin">Administração</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cabecalho-pagina">
+      <p class="etiqueta">Área reservada</p>
+      <h1>Área de clientes</h1>
+      <p class="intro">Os dados seguintes são atribuídos pelo admin_pai ao IP da tua máquina.</p>
+    </section>
+
+    <section id="acessoNegadoCliente" class="painel negado oculto">
+      <h2>Acesso não autorizado</h2>
+      <p>O teu IP não está registado como cliente, administrador ou admin_pai. Podes voltar à <a href="/omeupai.com/filipe/">página inicial</a>.</p>
+    </section>
+
+    <section id="areaCliente" class="painel oculto">
+      <h2>Os teus dados</h2>
+      <dl class="dados">
+        <dt>Nome</dt><dd id="nomeCliente">—</dd>
+        <dt>Perfil</dt><dd id="perfilCliente">—</dd>
+        <dt>IP</dt><dd id="ipCliente">—</dd>
+        <dt>Nota</dt><dd id="notaCliente">—</dd>
+      </dl>
+      <p class="aviso">Para alterar estes dados, contacta o administrador.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>omeupai.com/filipe · <span id="estadoSessao">A identificar…</span></p>
+  </footer>
+</body>
+</html>

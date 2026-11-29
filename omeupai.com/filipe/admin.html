@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administração | omeupai.com/filipe</title>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="admin">
+  <header class="topo">
+    <div class="topo-inner">
+      <a class="marca" href="/omeupai.com/filipe/">omeupai.com<span>/filipe</span></a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="/omeupai.com/filipe/">Início</a>
+        <a href="/omeupai.com/filipe/cliente">Área de clientes</a>
+        <a href="/omeupai.com/filipe/admin">Administração</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cabecalho-pagina">
+      <p class="etiqueta">Painel de gestão</p>
+      <h1>Administração</h1>
+      <p class="intro">O admin_pai cria e remove administradores e clientes. Os outros administradores só consultam.</p>
+    </section>
+
+    <section id="acessoNegadoAdmin" class="painel negado oculto">
+      <h2>Acesso não autorizado</h2>
+      <p>É necessário ter perfil de administrador ou admin_pai. Volta à <a href="/omeupai.com/filipe/">página inicial</a>.</p>
+    </section>
+
+    <section id="areaAdmin" class="oculto">
+      <div class="painel">
+        <h2>Utilizadores registados</h2>
+        <p class="aviso">IP do admin_pai: <code id="ipAdminPai">—</code></p>
+        <div class="tabela-envolucao">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">IP</th>
+                <th scope="col">Perfil</th>
+                <th scope="col">Nota</th>
+                <th scope="col">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="listaUtilizadores">
+              <tr><td colspan="5">A carregar…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="avisoSomenteLeitura" class="painel aviso oculto">
+        <p>Estás como administrador. Só o <strong>admin_pai</strong> pode adicionar ou remover utilizadores.</p>
+      </div>
+
+      <form id="formAdmin" class="painel formulario oculto">
+        <h2>Adicionar utilizador</h2>
+        <div class="campo">
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" maxlength="60" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="ip">IP IPv4</label>
+          <input id="ip" name="ip" type="text" maxlength="15" required placeholder="192.168.1.10" inputmode="numeric">
+        </div>
+        <div class="campo">
+          <label for="perfil">Perfil</label>
+          <select id="perfil" name="perfil">
+            <option value="cliente">Cliente</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="nota">Nota (opcional)</label>
+          <textarea id="nota" name="nota" rows="3" maxlength="200"></textarea>
+        </div>
+        <button class="botao" type="submit">Adicionar</button>
+        <p id="resultadoAdmin" class="aviso" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>omeupai.com/filipe · <span id="estadoSessao">A identificar…</span></p>
+  </footer>
+</body>
+</html>
