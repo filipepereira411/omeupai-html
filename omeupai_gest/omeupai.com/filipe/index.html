@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filipe | omeupai</title>
+  <meta name="description" content="Espaço do Filipe: página pública, área de clientes e administração.">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-pagina="inicio">
+  <header class="topo">
+    <div class="topo-inner">
+      <a class="marca" href="/omeupai.com/filipe/">omeupai.com<span>/filipe</span></a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="/omeupai.com/filipe/">Início</a>
+        <a href="/omeupai.com/filipe/cliente">Área de clientes</a>
+        <a href="/omeupai.com/filipe/admin">Administração</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="etiqueta">Site pessoal · rede local</p>
+      <h1>Bem-vindo ao espaço do Filipe</h1>
+      <p class="intro">Um site simples em HTML, CSS e JavaScript, com três níveis de acesso conforme o IP da máquina: <strong>admin_pai</strong>, administradores e clientes.</p>
+      <div class="acoes">
+        <a class="botao" href="/omeupai.com/filipe/cliente">Área de clientes</a>
+        <a class="botao botao-secundario" href="/omeupai.com/filipe/admin">Administração</a>
+      </div>
+    </section>
+
+    <section class="cartoes" aria-label="Áreas do site">
+      <article class="cartao">
+        <h2>Página pública</h2>
+        <p>Estás aqui. Qualquer pessoa na rede pode ver esta apresentação.</p>
+      </article>
+      <article class="cartao">
+        <h2>Área de clientes</h2>
+        <p>Clientes registados veem o seu nome, IP e nota atribuída pelo administrador.</p>
+      </article>
+      <article class="cartao">
+        <h2>Administração</h2>
+        <p>O <strong>admin_pai</strong> (192.168.1.88) gere admins e clientes. Outros admins apenas consultam.</p>
+      </article>
+    </section>
+
+    <section class="painel sessao">
+      <h2>O teu acesso</h2>
+      <p id="estadoSessao" class="aviso">A identificar o teu IP…</p>
+      <dl class="dados">
+        <dt>Perfil</dt><dd id="perfilAtual">—</dd>
+        <dt>Nome</dt><dd id="nomeAtual">—</dd>
+        <dt>IP</dt><dd id="ipAtual">—</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>omeupai.com/filipe · acesso identificado por IP · <code>192.168.1.88</code> = admin_pai</p>
+  </footer>
+</body>
+</html>

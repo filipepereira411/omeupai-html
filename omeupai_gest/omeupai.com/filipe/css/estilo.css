@@ -1,0 +1,297 @@
+:root {
+  --fundo: #f4f6fa;
+  --cartao: #ffffff;
+  --texto: #1c2430;
+  --suave: #5b6775;
+  --azul: #1657a6;
+  --azul-escuro: #0f3f78;
+  --borda: #dce2ea;
+  --aviso: #fff6e0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+  line-height: 1.55;
+}
+
+a {
+  color: var(--azul);
+}
+
+.oculto {
+  display: none !important;
+}
+
+.topo {
+  background: var(--cartao);
+  border-bottom: 1px solid var(--borda);
+}
+
+.topo-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.marca {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--texto);
+}
+
+.marca span {
+  color: var(--azul);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.menu a {
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 36px 20px 56px;
+}
+
+.hero,
+.cabecalho-pagina {
+  margin-bottom: 32px;
+}
+
+.etiqueta {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--azul);
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 0 0 12px;
+}
+
+.intro {
+  max-width: 720px;
+  color: var(--suave);
+  margin: 0 0 20px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.botao {
+  display: inline-block;
+  border: 1px solid var(--azul);
+  background: var(--azul);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--azul-escuro);
+  border-color: var(--azul-escuro);
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--azul);
+}
+
+.botao-secundario:hover {
+  background: #eaf1fa;
+  color: var(--azul-escuro);
+}
+
+.botao-pequeno {
+  border: 1px solid #b9c4d1;
+  background: #ffffff;
+  color: #8a2630;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.botao-pequeno:hover {
+  border-color: #8a2630;
+}
+
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.cartao,
+.painel {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.cartao p,
+.painel p {
+  color: var(--suave);
+  margin-top: 0;
+}
+
+.painel {
+  margin-bottom: 20px;
+}
+
+.dados {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+  margin: 0;
+}
+
+.dados dt {
+  font-weight: 700;
+  color: var(--suave);
+}
+
+.dados dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.aviso {
+  background: var(--aviso);
+  border-left: 3px solid #d9a400;
+  border-radius: 4px;
+  padding: 10px 14px;
+  color: #5a470d;
+}
+
+.negado {
+  border-left: 4px solid #b3353f;
+}
+
+.tabela-envolucao {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabela th,
+.tabela td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borda);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.tabela th {
+  color: var(--suave);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.formulario .campo {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+  max-width: 480px;
+}
+
+.formulario label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  font: inherit;
+  padding: 9px 10px;
+  border: 1px solid #b9c4d1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--texto);
+  width: 100%;
+}
+
+.formulario textarea {
+  resize: vertical;
+}
+
+code {
+  background: #eef2f7;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.9em;
+}
+
+.rodape {
+  border-top: 1px solid var(--borda);
+  background: var(--cartao);
+}
+
+.rodape p {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .dados {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .dados dd {
+    margin-bottom: 8px;
+  }
+}
