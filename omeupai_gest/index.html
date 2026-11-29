@@ -3,62 +3,409 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Filipe | omeupai</title>
-  <meta name="description" content="Espaço do Filipe: página pública, área de clientes e administração.">
-  <link rel="stylesheet" href="css/estilo.css">
-  <script src="js/app.js" defer></script>
+  <title>omeupai.com/filipe — versão para publicar</title>
+  <meta name="description" content="Site do Filipe: página pública, área de clientes e gestão. Versão estática para Vercel.">
+  <style>
+    :root {
+      --fundo: #f4f6fa;
+      --cartao: #fff;
+      --texto: #1c2430;
+      --suave: #5b6775;
+      --azul: #1657a6;
+      --azul-escuro: #0f3f78;
+      --borda: #dce2ea;
+      --aviso: #fff6e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background: var(--fundo);
+      line-height: 1.55;
+    }
+    a { color: var(--azul); }
+    .oculto { display: none !important; }
+    .topo { background: var(--cartao); border-bottom: 1px solid var(--borda); }
+    .topo-inner {
+      max-width: 1000px; margin: 0 auto; padding: 16px 20px;
+      display: flex; flex-wrap: wrap; gap: 12px 28px;
+      align-items: center; justify-content: space-between;
+    }
+    .marca { font-size: 1.2rem; font-weight: 700; text-decoration: none; color: var(--texto); }
+    .marca span { color: var(--azul); }
+    .menu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .menu button {
+      border: 0; background: transparent; color: var(--azul);
+      font: inherit; font-size: 0.95rem; padding: 4px 2px; cursor: pointer;
+    }
+    .menu button:hover { text-decoration: underline; }
+    .menu button.ativo { font-weight: 700; color: var(--azul-escuro); }
+    main { max-width: 1000px; margin: 0 auto; padding: 36px 20px 56px; }
+    .etiqueta {
+      text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem;
+      font-weight: 700; color: var(--azul); margin: 0 0 8px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 12px; line-height: 1.2; }
+    h2 { font-size: 1.25rem; margin: 0 0 12px; }
+    .intro { max-width: 720px; color: var(--suave); margin: 0 0 20px; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .botao {
+      display: inline-block; border: 1px solid var(--azul); background: var(--azul);
+      color: #fff; border-radius: 8px; padding: 10px 18px; font: inherit;
+      font-weight: 600; cursor: pointer;
+    }
+    .botao:hover { background: var(--azul-escuro); border-color: var(--azul-escuro); }
+    .botao-secundario { background: transparent; color: var(--azul); }
+    .botao-secundario:hover { background: #eaf1fa; color: var(--azul-escuro); }
+    .botao-pequeno {
+      border: 1px solid #b9c4d1; background: #fff; color: #8a2630;
+      border-radius: 6px; padding: 5px 10px; font: inherit; font-size: 0.85rem; cursor: pointer;
+    }
+    .cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin: 32px 0; }
+    .cartao, .painel {
+      background: var(--cartao); border: 1px solid var(--borda);
+      border-radius: 12px; padding: 22px; margin-bottom: 20px;
+    }
+    .cartao p, .painel p { color: var(--suave); margin-top: 0; }
+    .dados { display: grid; grid-template-columns: max-content 1fr; gap: 8px 20px; margin: 0; }
+    .dados dt { font-weight: 700; color: var(--suave); }
+    .dados dd { margin: 0; overflow-wrap: anywhere; }
+    .aviso { background: var(--aviso); border-left: 3px solid #d9a400; border-radius: 4px; padding: 10px 14px; color: #5a470d; }
+    .erro { background: #ffe9ea; border-left: 3px solid #b3353f; border-radius: 4px; padding: 10px 14px; color: #7a2229; }
+    .tabela-envolucao { overflow-x: auto; }
+    .tabela { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    .tabela th, .tabela td {
+      text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borda);
+      vertical-align: top; overflow-wrap: anywhere;
+    }
+    .tabela th { color: var(--suave); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .campo { display: grid; gap: 6px; margin-bottom: 14px; max-width: 480px; }
+    .campo label { font-weight: 600; font-size: 0.9rem; }
+    .campo input, .campo select, .campo textarea {
+      font: inherit; padding: 9px 10px; border: 1px solid #b9c4d1;
+      border-radius: 6px; background: #fff; color: var(--texto); width: 100%;
+    }
+    code { background: #eef2f7; border-radius: 4px; padding: 1px 5px; font-size: 0.9em; }
+    .rodape { border-top: 1px solid var(--borda); background: var(--cartao); }
+    .rodape p { max-width: 1000px; margin: 0 auto; padding: 18px 20px; color: var(--suave); font-size: 0.85rem; }
+    @media (max-width: 600px) {
+      .dados { grid-template-columns: 1fr; gap: 2px; }
+      .dados dd { margin-bottom: 8px; }
+    }
+  </style>
 </head>
-<body data-pagina="inicio">
+<body>
   <header class="topo">
     <div class="topo-inner">
-      <a class="marca" href="/omeupai.com/filipe/">omeupai.com<span>/filipe</span></a>
+      <div class="marca">omeupai.com<span>/filipe</span></div>
       <nav class="menu" aria-label="Navegação principal">
-        <a href="/omeupai.com/filipe/">Início</a>
-        <a href="/omeupai.com/filipe/cliente">Área de clientes</a>
-        <a href="/omeupai.com/filipe/admin">Administração</a>
+        <button type="button" data-vista="inicio">Início</button>
+        <button type="button" data-vista="cliente">Área de clientes</button>
+        <button type="button" data-vista="admin">Gestão</button>
+        <button type="button" id="botaoSessao">Entrar</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="etiqueta">Site pessoal · rede local</p>
+    <section id="vista-inicio">
+      <p class="etiqueta">Versão para publicar · Vercel</p>
       <h1>Bem-vindo ao espaço do Filipe</h1>
-      <p class="intro">Um site simples em HTML, CSS e JavaScript, com três níveis de acesso conforme o IP da máquina: <strong>admin_pai</strong>, administradores e clientes.</p>
+      <p class="intro">Site em HTML, CSS e JavaScript puro, com página pública, área de clientes e painel de gestão. Esta versão é estática: funciona em qualquer hosting sem servidor Node.</p>
       <div class="acoes">
-        <a class="botao" href="/omeupai.com/filipe/cliente">Área de clientes</a>
-        <a class="botao botao-secundario" href="/omeupai.com/filipe/admin">Administração</a>
+        <button class="botao" type="button" data-vista="cliente">Área de clientes</button>
+        <button class="botao botao-secundario" type="button" data-vista="admin">Gestão</button>
+      </div>
+
+      <div class="cartoes">
+        <article class="cartao">
+          <h2>Página pública</h2>
+          <p>Qualquer pessoa pode ver esta apresentação.</p>
+        </article>
+        <article class="cartao">
+          <h2>Área de clientes</h2>
+          <p>Clientes veem o seu nome e a nota atribuída pelo administrador.</p>
+        </article>
+        <article class="cartao">
+          <h2>Gestão</h2>
+          <p>O <strong>admin_pai</strong> cria e remove administradores e clientes.</p>
+        </article>
+      </div>
+
+      <div class="painel">
+        <h2>Sessão atual</h2>
+        <dl class="dados">
+          <dt>Perfil</dt><dd id="perfilAtual">visitante</dd>
+          <dt>Nome</dt><dd id="nomeAtual">—</dd>
+        </dl>
       </div>
     </section>
 
-    <section class="cartoes" aria-label="Áreas do site">
-      <article class="cartao">
-        <h2>Página pública</h2>
-        <p>Estás aqui. Qualquer pessoa na rede pode ver esta apresentação.</p>
-      </article>
-      <article class="cartao">
-        <h2>Área de clientes</h2>
-        <p>Clientes registados veem o seu nome, IP e nota atribuída pelo administrador.</p>
-      </article>
-      <article class="cartao">
-        <h2>Administração</h2>
-        <p>O <strong>admin_pai</strong> (192.168.1.88) gere admins e clientes. Outros admins apenas consultam.</p>
-      </article>
+    <section id="vista-cliente" class="oculto">
+      <p class="etiqueta">Área reservada</p>
+      <h1>Área de clientes</h1>
+      <div class="painel">
+        <h2>Os teus dados</h2>
+        <dl class="dados">
+          <dt>Nome</dt><dd id="clienteNome">—</dd>
+          <dt>Perfil</dt><dd id="clientePerfil">—</dd>
+          <dt>Nota</dt><dd id="clienteNota">—</dd>
+        </dl>
+      </div>
     </section>
 
-    <section class="painel sessao">
-      <h2>O teu acesso</h2>
-      <p id="estadoSessao" class="aviso">A identificar o teu IP…</p>
-      <dl class="dados">
-        <dt>Perfil</dt><dd id="perfilAtual">—</dd>
-        <dt>Nome</dt><dd id="nomeAtual">—</dd>
-        <dt>IP</dt><dd id="ipAtual">—</dd>
-      </dl>
+    <section id="vista-admin" class="oculto">
+      <p class="etiqueta">Painel de gestão</p>
+      <h1>Gestão</h1>
+      <div class="painel">
+        <h2>Utilizadores guardados neste browser</h2>
+        <div class="tabela-envolucao">
+          <table class="tabela">
+            <thead>
+              <tr><th scope="col">Nome</th><th scope="col">Perfil</th><th scope="col">Nota</th><th scope="col">Ação</th></tr>
+            </thead>
+            <tbody id="listaUtilizadores"></tbody>
+          </table>
+        </div>
+      </div>
+      <form id="formAdmin" class="painel oculto">
+        <h2>Adicionar utilizador</h2>
+        <div class="campo">
+          <label for="novoNome">Nome</label>
+          <input id="novoNome" name="novoNome" type="text" maxlength="60" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="novoCodigo">Código de acesso</label>
+          <input id="novoCodigo" name="novoCodigo" type="text" maxlength="60" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="novoPerfil">Perfil</label>
+          <select id="novoPerfil" name="novoPerfil">
+            <option value="cliente">Cliente</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="novaNota">Nota (opcional)</label>
+          <textarea id="novaNota" name="novaNota" rows="3" maxlength="200"></textarea>
+        </div>
+        <button class="botao" type="submit">Adicionar</button>
+        <p id="resultadoAdmin" class="aviso" role="status"></p>
+      </form>
+      <p id="avisoadmin" class="aviso oculto">Só o <strong>admin_pai</strong> pode adicionar ou remover utilizadores.</p>
+    </section>
+
+    <section id="vista-acesso" class="oculto">
+      <p class="etiqueta">Acesso</p>
+      <h1>Entrar</h1>
+      <form id="formAcesso" class="painel">
+        <div class="campo">
+          <label for="nomeEntrar">Nome</label>
+          <input id="nomeEntrar" name="nomeEntrar" type="text" maxlength="60" required autocomplete="off">
+        </div>
+        <div class="campo">
+          <label for="codigoEntrar">Código de acesso</label>
+          <input id="codigoEntrar" name="codigoEntrar" type="text" maxlength="60" required autocomplete="off">
+        </div>
+        <button class="botao" type="submit">Entrar</button>
+        <p id="erroAcesso" class="erro oculto" role="alert"></p>
+      </form>
+      <div class="painel aviso">
+        <p>Acesso de demonstração: <code>Filipe</code> / <code>192168188</code> entra como <strong>admin_pai</strong>. Depois podes criar administradores e clientes no painel de gestão.</p>
+      </div>
     </section>
   </main>
 
   <footer class="rodape">
-    <p>omeupai.com/filipe · acesso identificado por IP · <code>192.168.1.88</code> = admin_pai</p>
+    <p>Versão estática para Vercel · <strong>important</strong>: o acesso é apenas demonstrativo. Utilizadores e códigos ficam no browser e são visíveis no código da página. Não publiques dados reais sem autenticação no servidor.</p>
   </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var CHAVE_USERS = 'omeupai_gest_utilizadores';
+      var CHAVE_SESSAO = 'omeupai_gest_sessao';
+      var inicial = [
+        { nome: 'Filipe', codigo: '192168188', perfil: 'admin_pai', nota: 'Administrador principal' }
+      ];
+      var vistaPretendida = 'inicio';
+
+      function porId(id) { return document.getElementById(id); }
+
+      function lerUtilizadores() {
+        try {
+          var guardados = JSON.parse(localStorage.getItem(CHAVE_USERS));
+          if (Array.isArray(guardados)) return guardados;
+        } catch (erro) { /* ficheiro inválido: usar padrão */ }
+        localStorage.setItem(CHAVE_USERS, JSON.stringify(inicial));
+        return inicial.slice();
+      }
+
+      function guardarUtilizadores(lista) {
+        localStorage.setItem(CHAVE_USERS, JSON.stringify(lista));
+      }
+
+      function lerSessao() {
+        try { return JSON.parse(sessionStorage.getItem(CHAVE_SESSAO)); }
+        catch (erro) { return null; }
+      }
+
+      function texto(id, valor) {
+        var el = porId(id);
+        if (el) el.textContent = valor;
+      }
+
+      function mostrar(id, visivel) {
+        var el = porId(id);
+        if (el) el.classList.toggle('oculto', !visivel);
+      }
+
+      function irPara(vista) {
+        var sessao = lerSessao();
+        var permitidas = ['inicio', 'acesso'];
+        if (sessao) permitidas = ['inicio', 'cliente', 'admin', 'acesso'];
+        if (permitidas.indexOf(vista) === -1) vista = 'inicio';
+        if ((vista === 'cliente' || vista === 'admin') && !sessao) {
+          vistaPretendida = vista;
+          vista = 'acesso';
+        }
+        ['inicio', 'cliente', 'admin', 'acesso'].forEach(function (nome) {
+          mostrar('vista-' + nome, nome === vista);
+        });
+        document.querySelectorAll('.menu button[data-vista]').forEach(function (botao) {
+          botao.classList.toggle('ativo', botao.getAttribute('data-vista') === vista);
+        });
+        texto('botaoSessao', sessao ? 'Sair (' + sessao.nome + ')' : 'Entrar');
+        renderizar();
+      }
+
+      function renderizar() {
+        var sessao = lerSessao();
+        var lista = lerUtilizadores();
+
+        texto('perfilAtual', sessao ? sessao.perfil : 'visitante');
+        texto('nomeAtual', sessao ? sessao.nome : '—');
+        texto('clienteNome', sessao ? sessao.nome : '—');
+        texto('clientePerfil', sessao ? sessao.perfil : '—');
+        texto('clienteNota', sessao && sessao.nota ? sessao.nota : 'Sem nota atribuída.');
+
+        var podeGerir = Boolean(sessao && (sessao.perfil === 'admin_pai' || sessao.perfil === 'admin'));
+        var podeEditar = Boolean(sessao && sessao.perfil === 'admin_pai');
+        mostrar('formAdmin', podeEditar);
+        mostrar('avisoadmin', podeGerir && !podeEditar);
+
+        var corpo = porId('listaUtilizadores');
+        if (corpo) {
+          corpo.replaceChildren();
+          if (lista.length === 0) {
+            var trVazio = document.createElement('tr');
+            var tdVazio = document.createElement('td');
+            tdVazio.colSpan = 4;
+            tdVazio.textContent = 'Ainda não há utilizadores registados.';
+            trVazio.appendChild(tdVazio);
+            corpo.appendChild(trVazio);
+          }
+          lista.forEach(function (utilizador) {
+            var tr = document.createElement('tr');
+            [utilizador.nome, utilizador.perfil, utilizador.nota || '—'].forEach(function (valor) {
+              var td = document.createElement('td');
+              td.textContent = valor;
+              tr.appendChild(td);
+            });
+            var acao = document.createElement('td');
+            if (podeEditar) {
+              var botao = document.createElement('button');
+              botao.type = 'button';
+              botao.className = 'botao-pequeno';
+              botao.textContent = 'Remover';
+              botao.addEventListener('click', function () { remover(utilizador.nome); });
+              acao.appendChild(botao);
+            } else {
+              acao.textContent = '—';
+            }
+            tr.appendChild(acao);
+            corpo.appendChild(tr);
+          });
+        }
+      }
+
+      function entrar(nome, codigo) {
+        var encontrado = lerUtilizadores().filter(function (u) {
+          return u.nome.toLowerCase() === nome.toLowerCase() && u.codigo === codigo;
+        })[0];
+        var erro = porId('erroAcesso');
+        if (!encontrado) {
+          erro.textContent = 'Nome ou código incorreto.';
+          mostrar('erroAcesso', true);
+          return;
+        }
+        mostrar('erroAcesso', false);
+        sessionStorage.setItem(CHAVE_SESSAO, JSON.stringify({
+          nome: encontrado.nome,
+          perfil: encontrado.perfil,
+          nota: encontrado.nota
+        }));
+        irPara(vistaPretendida === 'inicio' ? 'inicio' : vistaPretendida);
+      }
+
+      function remover(nome) {
+        if (!window.confirm('Remover o utilizador ' + nome + '?')) return;
+        guardarUtilizadores(lerUtilizadores().filter(function (u) { return u.nome !== nome; }));
+        renderizar();
+      }
+
+      document.querySelectorAll('[data-vista]').forEach(function (botao) {
+        botao.addEventListener('click', function () {
+          irPara(botao.getAttribute('data-vista'));
+        });
+      });
+
+      porId('botaoSessao').addEventListener('click', function () {
+        var sessao = lerSessao();
+        if (sessao) {
+          sessionStorage.removeItem(CHAVE_SESSAO);
+          irPara('inicio');
+        } else {
+          vistaPretendida = 'admin';
+          irPara('acesso');
+        }
+      });
+
+      porId('formAcesso').addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        entrar(porId('nomeEntrar').value.trim(), porId('codigoEntrar').value.trim());
+      });
+
+      porId('formAdmin').addEventListener('submit', function (evento) {
+        evento.preventDefault();
+        var sessao = lerSessao();
+        if (!sessao || sessao.perfil !== 'admin_pai') return;
+
+        var nome = porId('novoNome').value.trim();
+        var codigo = porId('novoCodigo').value.trim();
+        if (!nome || !codigo) return;
+
+        var lista = lerUtilizadores();
+        if (lista.some(function (u) { return u.nome.toLowerCase() === nome.toLowerCase(); })) {
+          texto('resultadoAdmin', 'Já existe um utilizador com esse nome.');
+          return;
+        }
+        lista.push({
+          nome: nome,
+          codigo: codigo,
+          perfil: porId('novoPerfil').value,
+          nota: porId('novaNota').value.trim()
+        });
+        guardarUtilizadores(lista);
+        porId('formAdmin').reset();
+        texto('resultadoAdmin', 'Utilizador adicionado.');
+        renderizar();
+      });
+
+      irPara('inicio');
+    })();
+  </script>
 </body>
 </html>
