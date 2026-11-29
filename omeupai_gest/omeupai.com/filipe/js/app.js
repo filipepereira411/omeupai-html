@@ -18,10 +18,10 @@ async function obterSessao() {
   return resposta.json();
 }
 
-function aplicarSessao(sessao) {
+function aplicarSessao(sessao, mensagemEstado) {
   sessaoAtual = sessao;
 
-  texto('estadoSessao', sessao.autenticado ? `Acesso: ${sessao.perfil}` : 'Acesso público (IP não registado)');
+  texto('estadoSessao', mensagemEstado || (sessao.autenticado ? `Acesso: ${sessao.perfil}` : 'Acesso público (IP não registado)'));
   texto('perfilAtual', sessao.perfil);
   texto('nomeAtual', sessao.nome);
   texto('ipAtual', sessao.ip);
@@ -160,6 +160,32 @@ function instalarFormulario() {
   });
 }
 
+function aplicarModoStatico() {
+  aplicarSessao({
+    autenticado: false,
+    perfil: 'visitante',
+    nome: '—',
+    ip: '—',
+    nota: '',
+    podeGerir: false,
+    podeEditar: false
+  }, 'Acesso público (site estático). A identificação por IP e a gestão funcionam apenas no servidor local.');
+
+  const avisoCliente = document.querySelector('#acessoNegadoCliente p');
+  if (avisoCliente) {
+    avisoCliente.textContent = 'Nesta publicação estática não é possível identificar o IP. A área de clientes funciona apenas no servidor local. ';
+    const link = document.createElement('a');
+    link.href = 'index.html';
+    link.textContent = 'página inicial';
+    avisoCliente.appendChild(link);
+  }
+
+  const avisoAdmin = document.querySelector('#acessoNegadoAdmin p');
+  if (avisoAdmin) {
+    avisoAdmin.appendChild(document.createTextNode(' Nesta publicação estática a identificação por IP não está disponível.'));
+  }
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   instalarFormulario();
 
@@ -170,9 +196,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       await atualizarAdmin();
     }
   } catch (erro) {
-    texto('estadoSessao', 'Erro ao contactar o servidor.');
-    mostrar('acessoNegadoCliente', true);
-    mostrar('acessoNegadoAdmin', true);
-    texto('resultadoAdmin', erro.message);
+    aplicarModoStatico();
   }
 });
