@@ -1,0 +1,12 @@
+{
+  "adminPaiIp": "192.168.1.88",
+  "adminPaiNome": "Filipe",
+  "utilizadores": [
+    {
+      "nome": "Filipe",
+      "ip": "192.168.0.100",
+      "perfil": "cliente",
+      "nota": "Oi"
+    }
+  ]
+}
