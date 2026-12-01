@@ -1,5 +1,6 @@
 [README.md](https://github.com/user-attachments/files/35577957/README.md)
 # omeupai.com/filipe
+Outro site: https://omeupaigest.vercel.app/
 
 Site simples em HTML, CSS e JavaScript puro, servido por um servidor Node **sem dependências**.
 A pasta do projeto é `C:\Users\JCPereira\Desktop\Filipe Pereira\omeupai.com\filipe`.
